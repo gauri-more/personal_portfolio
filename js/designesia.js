@@ -68,6 +68,9 @@
       * plugin | magnificPopup
       * --------------------------------------------------*/
      function load_magnificPopup() {
+          if (!jQuery.fn.magnificPopup) {
+              return;
+          }
          jQuery('.simple-ajax-popup-align-top').magnificPopup({
              type: 'ajax',
              alignTop: true,
@@ -255,6 +258,9 @@
       * plugin | owl carousel
       * --------------------------------------------------*/
      function load_owl() {
+          if (!jQuery.fn.owlCarousel) {
+              return;
+          }
 		 jQuery("#event-carousel").owlCarousel({
             center: false,
 			items:3,
@@ -500,6 +506,9 @@
       * --------------------------------------------------*/
      function filter_gallery() {
          var $container = jQuery('#gallery');
+          if (!jQuery.fn.isotope || !$container.length) {
+              return;
+          }
          $container.isotope({
              itemSelector: '.item',
              filter: '*'
@@ -1310,7 +1319,9 @@
              backToTop();
          }
          jQuery(".nav-exit").on("click", function() {
-             $.magnificPopup.close();
+             if ($.magnificPopup) {
+                 $.magnificPopup.close();
+             }
          });
          // --------------------------------------------------
          // navigation for mobile
@@ -1462,10 +1473,12 @@
              backToTop();
              moveItItemNow();
              /* plugin | stellar */
-             $.stellar({
-                 horizontalScrolling: false,
-                 verticalOffset: 0
-             });
+             if ($.stellar) {
+                 $.stellar({
+                     horizontalScrolling: false,
+                     verticalOffset: 0
+                 });
+             }
 			 
              /* fade base scroll position */
              var target = $('.fadeScroll');
@@ -1568,9 +1581,11 @@
 		new WOW().init();
 		window.dispatchEvent(new Event('resize'));
 		
-		$('.grid').isotope({
-			itemSelector: '.grid-item'
-        });
+		if ($.fn.isotope) {
+			$('.grid').isotope({
+				itemSelector: '.grid-item'
+			});
+		}
 		grid_gallery();
 		
          });
